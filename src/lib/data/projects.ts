@@ -23,8 +23,8 @@ export const projectsData: readonly ProjectItem[] = [
 			order: 1,
 			highlights: [
 				'Merancang dan membangun CLI tool untuk benchmarking dan diagnostik sistem Linux berbasis C++23.',
-				'Implementasi pengukuran kecepatan disk I/O menggunakan io_uring dan flag O_DIRECT.',
-				'Pengujian performa koneksi server real-time mencakup download/upload speed, latency, dan packet loss.'
+				'Mengukur performa disk I/O menggunakan io_uring dan flag O_DIRECT.',
+				'Menguji koneksi server secara real-time, termasuk kecepatan unduh dan unggah, latensi, serta packet loss.'
 			]
 		}
 	},
@@ -41,9 +41,9 @@ export const projectsData: readonly ProjectItem[] = [
 			date: '2026',
 			order: 2,
 			highlights: [
-				'Memporting utilitas whereis ke Windows menggunakan C++23 dan Win32 API untuk mencari executable, file manual, dan direktori source.',
-				'Mengimplementasikan pencarian melalui PATH, PATHEXT, dan Registry App Paths.',
-				'Menyusun preset CMake dan test suite CTest untuk menguji opsi command-line, path berspasi, serta nama file Unicode.'
+				'Mengembangkan versi Windows dari utilitas whereis dengan C++23 dan Win32 API untuk mencari executable, file manual, serta direktori source.',
+				'Pencarian mencakup PATH, PATHEXT, dan Registry App Paths.',
+				'Menyiapkan preset CMake dan tes CTest untuk opsi command-line, path yang mengandung spasi, serta nama file Unicode.'
 			]
 		}
 	},
@@ -76,7 +76,7 @@ export const projectsData: readonly ProjectItem[] = [
 			order: 5,
 			highlights: [
 				'Mengembangkan aplikasi Android untuk demonstrasi enkripsi RSA 512-bit pada penyimpanan log pesan lokal.',
-				'Simulasi eksfiltrasi data saat mode debugging untuk keperluan analisis investigasi forensik digital.'
+				'Menyimulasikan eksfiltrasi data dalam mode debugging untuk analisis forensik digital.'
 			]
 		}
 	},

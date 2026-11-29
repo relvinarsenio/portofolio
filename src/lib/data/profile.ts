@@ -75,17 +75,17 @@ export const interestsData: InterestItem[] = [
 	{
 		icon: 'linux',
 		title: 'Linux & Kernel I/O',
-		desc: 'Mendalami syscalls Linux, io_uring, O_DIRECT, dan arsitektur disk benchmarking asinkron.'
+		desc: 'Saya mendalami system calls Linux serta penggunaan io_uring dan O_DIRECT untuk mengukur performa disk secara asinkron.'
 	},
 	{
 		icon: 'network',
 		title: 'Networking & Homelab',
-		desc: 'Mengeksplorasi konfigurasi routing, switching, virtual environment, dan administrasi server.'
+		desc: 'Saya mempelajari routing, switching, virtualisasi, dan administrasi server.'
 	},
 	{
 		icon: 'code',
 		title: 'C++ & System Tooling',
-		desc: 'Menerapkan idiom modern C++23, multithreading efisien, dan pembuatan CLI tools.'
+		desc: 'C++23 saya gunakan untuk system programming, multithreading, dan membuat CLI tools.'
 	}
 ];
 

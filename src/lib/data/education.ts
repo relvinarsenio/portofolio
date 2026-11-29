@@ -7,7 +7,7 @@ export const educationData: readonly TimelineItem[] = [
 		date: 'September 2022 - November 2026',
 		location: 'Labuhan Ratu, Bandar Lampung',
 		description: [
-			'Fokus studi pada administrasi server Linux, pemrograman sistem C++, arsitektur jaringan komputer, dan keamanan sistem.'
+			'Saya mempelajari administrasi server Linux, pemrograman sistem dengan C++, arsitektur jaringan komputer, dan keamanan sistem.'
 		]
 	},
 	{
@@ -16,7 +16,7 @@ export const educationData: readonly TimelineItem[] = [
 		date: 'Juni 2019 - Juni 2022',
 		location: 'Pesawaran, Lampung',
 		description: [
-			'Mempelajari dasar pemrograman, logika algoritma, basis data, dan infrastruktur jaringan komputer dasar.'
+			'Saya mempelajari pemrograman dasar, logika algoritma, basis data, serta dasar-dasar jaringan komputer.'
 		]
 	}
 ];

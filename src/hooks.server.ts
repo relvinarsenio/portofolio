@@ -1,4 +1,4 @@
-import type { Handle, HandleServerError } from '@sveltejs/kit';
+import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
 import { getErrorPresentation } from '$lib/errors';
 import { siteConfig } from '$lib/data';
 
@@ -10,7 +10,15 @@ export const handle: Handle = async ({ event, resolve }) => {
 	});
 };
 
-export const handleError: HandleServerError = ({ error, event, status }) => {
+export const handleError: HandleServerError = ({ error, event }) => {
+	const status =
+		typeof error === 'object' &&
+		error !== null &&
+		'status' in error &&
+		typeof error.status === 'number'
+			? error.status
+			: 500;
+
 	console.error('Kesalahan server tidak tertangani', error, {
 		status,
 		method: event.request.method,

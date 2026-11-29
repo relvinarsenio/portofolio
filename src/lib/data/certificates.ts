@@ -10,6 +10,6 @@ export const certificatesData: [CertificateItem, ...CertificateItem[]] = [
 		credentialId: 'LSP-DJ/0016/08/2026',
 		image: lspTmjkImg,
 		description:
-			'Sertifikasi kompetensi nasional dalam administrasi dan konfigurasi perangkat routing, switching, dan infrastruktur jaringan komputer (Teknisi Madya Jaringan Komputer).'
+			'Sertifikasi kompetensi nasional ini mencakup administrasi serta konfigurasi perangkat routing dan switching pada infrastruktur jaringan komputer.'
 	}
 ];

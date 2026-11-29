@@ -12,9 +12,9 @@ export const siteConfig: SiteConfig = {
 	cvUrl: '/api/cv',
 	avatar: photoProfile,
 	bio: [
-		'Saya memiliki pengalaman mengelola sistem Linux, administrasi server, dan virtualisasi menggunakan Hyper-V.',
-		'Dalam pengembangan perangkat lunak, saya menggunakan C++ dan Git, dengan beberapa proyek yang berfokus pada system programming dan utilitas Linux maupun Windows.',
-		`Saya memiliki sertifikasi ${certificatesData[0].title} dari ${certificatesData[0].issuer} (${certificatesData[0].date}) dan tertarik pada administrasi sistem, jaringan komputer, serta pengembangan perangkat lunak.`
+		'Saya berpengalaman mengelola sistem Linux dan server, termasuk lingkungan virtual dengan Hyper-V.',
+		'Saya menggunakan C++ dan Git untuk mengembangkan perangkat lunak. Beberapa proyek saya berkaitan dengan system programming dan utilitas untuk Linux maupun Windows.',
+		`Saya memegang sertifikasi ${certificatesData[0].title} dari ${certificatesData[0].issuer} (${certificatesData[0].date}). Minat saya juga mencakup administrasi sistem, jaringan komputer, dan pengembangan perangkat lunak.`
 	],
 	header: {
 		menu: [
