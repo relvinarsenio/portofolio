@@ -8,7 +8,7 @@
 	phone: "+6281369419700",
 )
 
-#set text(font: "Arial", lang: "id")
+#set text(font: "Arimo", lang: "id")
 
 #show: cv.with(
 	author: data.author,

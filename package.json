@@ -7,7 +7,7 @@
 		"dev": "vite dev",
 		"build": "bun run cv:generate && wrangler types --check && vite build",
 		"build:all": "bun run format && bun run lint && bun run check && bun run build",
-		"cv:generate": "bun src/lib/utils/generate-cv-data.ts && typst compile --root . src/lib/assets/cv.typ src/lib/assets/cv.pdf",
+		"cv:generate": "bun src/lib/utils/generate-cv-data.ts && typst compile --root . --font-path src/lib/assets/fonts --ignore-system-fonts src/lib/assets/cv.typ src/lib/assets/cv.pdf",
 		"preview": "wrangler dev .svelte-kit/cloudflare/_worker.js --port 4173",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "wrangler types --check && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
