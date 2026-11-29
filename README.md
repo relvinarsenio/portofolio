@@ -119,6 +119,8 @@ bun run build
 bun run preview
 ```
 
+Build otomatis menghasilkan PDF CV dari data di `src/lib/data/` dengan template `src/lib/assets/cv.typ`. Untuk membuat ulang PDF tanpa membangun aplikasi, jalankan `bun run cv:generate`.
+
 ### Membersihkan output
 
 ```bash

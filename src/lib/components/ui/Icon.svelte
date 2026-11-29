@@ -19,6 +19,7 @@
 		bash: 'logos:bash-icon',
 		shell: 'logos:bash-icon',
 		android: 'logos:android-icon',
+		windows: 'fa6-brands:windows',
 		vscode: 'logos:visual-studio-code',
 		'vs-code': 'logos:visual-studio-code',
 		neovim: 'devicon:neovim',

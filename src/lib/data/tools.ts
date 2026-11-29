@@ -40,6 +40,12 @@ export const toolsData: ToolGroup[] = [
 				icon: 'linux'
 			},
 			{
+				name: 'Windows',
+				description: 'Sistem Operasi Windows',
+				href: 'https://www.microsoft.com/windows',
+				icon: 'windows'
+			},
+			{
 				name: 'Virtual Environment',
 				description: 'Virtualisasi & Isolasi Server',
 				href: 'https://github.com/relvinarsenio',

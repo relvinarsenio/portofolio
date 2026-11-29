@@ -1,0 +1,96 @@
+#import "@preview/gloat:0.1.0": cv, edu, exp, skills
+
+#let data = json("../../../.svelte-kit/cv-data.json")
+#let reference = (
+	name: "Rahmalia Syahputri, S.Kom., M.Eng.Sc.",
+	role: "Dosen Senior di Program Studi Teknik Informatika, Institut Informatika dan Bisnis Darmajaya.",
+	email: "rahmalia@darmajaya.ac.id",
+	phone: "+6281369419700",
+)
+
+#set text(font: "Arial", lang: "id")
+
+#show: cv.with(
+	author: data.author,
+	address: data.location,
+	contacts: (
+		[#link("mailto:" + data.email)[#data.email]],
+		[#link("tel:" + data.phone)[#data.phone]],
+		[#link("https://portofolio.lan.my.id")[portofolio.lan.my.id]],
+		[#link(data.github)[GitHub]],
+		[#link(data.linkedin)[LinkedIn]],
+	),
+)
+
+#set text(lang: "id")
+#show heading: it => text(size: 14pt, it.body)
+
+= Tentang Saya
+
+#text(data.summary.join(" "))
+
+= Pendidikan
+
+#for education in data.education [
+	#edu(
+		institution: education.institution,
+		location: education.location,
+		degrees: ([#education.degree],),
+		date: education.date,
+		details: [
+			#if education.gpa != "" [
+				#strong("IPK: " + education.gpa)
+				#for publication in data.publications [
+					#v(0.3em)
+					#block[
+						#strong("Publikasi — " + publication.journal + " (" + publication.accreditation + ", " + publication.published + ")")
+						#linebreak()
+						#publication.title
+						#linebreak()
+						#link(publication.href)[#publication.displayHref]
+					]
+				]
+			]
+		],
+	)
+]
+
+= Pengalaman Project
+
+#for project in data.projects [
+	#block(breakable: false)[
+		#exp(
+			role: project.role,
+			org: project.title,
+			start: project.start,
+			end: project.end,
+			details: list(..project.highlights.map(highlight => [#highlight])),
+		)
+	]
+]
+= Sertifikasi
+
+#list(spacing: 1em, ..data.certificates.map(certificate => [
+	#block(breakable: false)[
+		#grid(
+			columns: (1fr, auto),
+			column-gutter: 1em,
+			[#strong(certificate.title)],
+			[#align(right)[#certificate.issuer (#certificate.date)]],
+		)
+	]
+]))
+
+= Keahlian Teknis
+
+#skills(data.skills.map(group => (group.title, group.tools)))
+
+= Referensi
+
+#block[
+	#strong(reference.name)
+	#linebreak()
+	#reference.role
+	#linebreak()
+	Email: #link("mailto:" + reference.email)[#text(reference.email)] | Telp: #link("tel:" + reference.phone)[#text(reference.phone)]
+]

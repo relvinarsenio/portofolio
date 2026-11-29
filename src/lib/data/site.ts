@@ -1,6 +1,13 @@
 import type { SiteConfig } from '$lib/types';
-import { certificatesData } from './certificates';
 import photoProfile from '$lib/assets/photo-profile.jpeg?enhanced';
+import {
+	juniorNetworkAdministratorCertificate,
+	networkTechnicianCertificate
+} from './certificates';
+import { educationData } from './education';
+
+const undergraduateEducation = educationData[0];
+const degree = undergraduateEducation.role.replace(/\s*\(IPK:[^)]+\)/, '');
 
 export const siteConfig: SiteConfig = {
 	title: 'Portofolio',
@@ -12,9 +19,8 @@ export const siteConfig: SiteConfig = {
 	cvUrl: '/api/cv',
 	avatar: photoProfile,
 	bio: [
-		'Saya berpengalaman mengelola sistem Linux dan server, termasuk lingkungan virtual dengan Hyper-V.',
-		'Saya menggunakan C++ dan Git untuk mengembangkan perangkat lunak. Beberapa proyek saya berkaitan dengan system programming dan utilitas untuk Linux maupun Windows.',
-		`Saya memegang sertifikasi ${certificatesData[0].title} dari ${certificatesData[0].issuer} (${certificatesData[0].date}). Minat saya juga mencakup administrasi sistem, jaringan komputer, dan pengembangan perangkat lunak.`
+		`Lulusan ${degree} dari ${undergraduateEducation.title} dengan minat pada administrasi server dan jaringan, pengembangan perangkat lunak, serta infrastruktur cloud.`,
+		`Memiliki sertifikasi ${networkTechnicianCertificate.title} dari ${networkTechnicianCertificate.issuer} dan ${juniorNetworkAdministratorCertificate.title} dari ${juniorNetworkAdministratorCertificate.issuer}. Saya juga mendalami virtualisasi server, khususnya menggunakan Hyper-V.`
 	],
 	header: {
 		menu: [

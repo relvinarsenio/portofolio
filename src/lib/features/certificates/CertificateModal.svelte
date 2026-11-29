@@ -24,6 +24,10 @@
 	const downloadUrl = $derived(
 		typeof certificate.image === 'string' ? certificate.image : (certificate.image?.img?.src ?? '')
 	);
+	const downloadExtension = $derived(
+		(downloadUrl.match(/\.([a-z0-9]+)(?:[?#]|$)/i)?.[1] ?? 'jpg').replace(/^jpeg$/i, 'jpg')
+	);
+	const downloadFilename = $derived(`${certificate.title}.${downloadExtension}`);
 
 	function portal(node: HTMLElement) {
 		document.body.appendChild(node);
@@ -243,7 +247,7 @@
 					href={downloadUrl}
 					target="_blank"
 					rel="external noopener noreferrer"
-					download="sertifikat-lsp.png"
+					download={downloadFilename}
 					class="inline-flex items-center gap-x-1.5 rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-xs font-medium text-zinc-200 transition-all hover:border-primary/40 hover:bg-primary/20 hover:text-white"
 					title="Buka / Unduh Gambar Asli"
 				>

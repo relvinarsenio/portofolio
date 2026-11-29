@@ -64,6 +64,16 @@ export interface ProjectMilestone {
 	readonly detail: string;
 }
 
+export interface ProjectPublication {
+	readonly authors: readonly string[];
+	readonly title: string;
+	readonly journal: string;
+	readonly published: string;
+	readonly volume: string;
+	readonly issue: string;
+	readonly pages: string;
+}
+
 export interface ProjectItem {
 	readonly title: string;
 	readonly description: string;
@@ -77,6 +87,7 @@ export interface ProjectItem {
 	readonly featured?: boolean;
 	readonly timeline?: ProjectTimeline;
 	readonly milestone?: ProjectMilestone;
+	readonly publication?: ProjectPublication;
 }
 
 export interface TimelineItem {
