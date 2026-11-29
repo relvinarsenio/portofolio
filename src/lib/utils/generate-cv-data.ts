@@ -133,16 +133,11 @@ try {
 			}
 
 			const accreditation = tags?.find((tag) => /^SINTA \d+$/.test(tag));
-			const publicationUrl = new URL(href);
-			const lastPathSegment = publicationUrl.pathname.split('/').filter(Boolean).at(-1);
 
 			return [
 				{
 					title: publication.title.replace('Linux asynchronous I/O', 'linux asynchronous I/O'),
-					href,
-					displayHref: lastPathSegment
-						? `${publicationUrl.hostname}/.../${lastPathSegment}`
-						: publicationUrl.hostname,
+					doi: publication.doi,
 					journal: publication.journal.split(':')[0]?.trim() ?? publication.journal,
 					published: publication.published,
 					accreditation: accreditation?.replace('SINTA', 'Sinta') ?? ''

@@ -68,6 +68,7 @@ export interface ProjectPublication {
 	readonly authors: readonly string[];
 	readonly title: string;
 	readonly journal: string;
+	readonly doi: string;
 	readonly published: string;
 	readonly volume: string;
 	readonly issue: string;

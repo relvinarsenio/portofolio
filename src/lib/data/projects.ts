@@ -61,6 +61,7 @@ export const projectsData: readonly ProjectItem[] = [
 			title:
 				'Evaluating deterministic asynchronous disk benchmarking using the Linux asynchronous I/O',
 			journal: 'JUTI: Jurnal Ilmiah Teknologi Informasi',
+			doi: '10.12962/j24068535.v24i2.a1539',
 			published: '2026',
 			volume: '24',
 			issue: '2',

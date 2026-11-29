@@ -31,6 +31,29 @@ export const toolsData: ToolGroup[] = [
 		]
 	},
 	{
+		title: 'Framework & Utilitas',
+		tools: [
+			{
+				name: 'Svelte',
+				description: 'Pengembangan antarmuka web',
+				href: 'https://svelte.dev',
+				icon: 'svelte'
+			},
+			{
+				name: 'Tailwind CSS',
+				description: 'Framework CSS utility-first',
+				href: 'https://tailwindcss.com',
+				icon: 'tailwind css'
+			},
+			{
+				name: 'CMake',
+				description: 'Build system untuk C/C++',
+				href: 'https://cmake.org',
+				icon: 'cmake'
+			}
+		]
+	},
+	{
 		title: 'Sistem & Infrastruktur',
 		tools: [
 			{
@@ -50,6 +73,12 @@ export const toolsData: ToolGroup[] = [
 				description: 'Virtualisasi & Isolasi Server',
 				href: 'https://github.com/relvinarsenio',
 				icon: 'server'
+			},
+			{
+				name: 'Nginx',
+				description: 'Web server & reverse proxy',
+				href: 'https://nginx.org',
+				icon: 'nginx'
 			},
 			{
 				name: 'Networking',

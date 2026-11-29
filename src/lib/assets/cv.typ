@@ -23,13 +23,17 @@
 )
 
 #set text(lang: "id")
-#show heading: it => text(size: 14pt, it.body)
+#show heading: it => block(width: 100%, above: 1.2em, below: 0.4em)[
+	#text(size: 14pt, weight: "bold", it.body)
+	#v(-0.8em)
+	#line(length: 100%, stroke: 0.8pt)
+]
 
-= Tentang Saya
+= TENTANG SAYA
 
 #text(data.summary.join(" "))
 
-= Pendidikan
+= PENDIDIKAN
 
 #for education in data.education [
 	#edu(
@@ -47,7 +51,7 @@
 						#linebreak()
 						#publication.title
 						#linebreak()
-						#link(publication.href)[#publication.displayHref]
+						#link("https://doi.org/" + publication.doi)[DOI: #publication.doi]
 					]
 				]
 			]
@@ -55,7 +59,7 @@
 	)
 ]
 
-= Pengalaman Project
+= PENGALAMAN PROJECT
 
 #for project in data.projects [
 	#block(breakable: false)[
@@ -68,7 +72,7 @@
 		)
 	]
 ]
-= Sertifikasi
+= SERTIFIKASI
 
 #list(spacing: 1em, ..data.certificates.map(certificate => [
 	#block(breakable: false)[
@@ -81,11 +85,11 @@
 	]
 ]))
 
-= Keahlian Teknis
+= KEAHLIAN TEKNIS
 
 #skills(data.skills.map(group => (group.title, group.tools)))
 
-= Referensi
+= REFERENSI
 
 #block[
 	#strong(reference.name)
