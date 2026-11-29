@@ -17,21 +17,21 @@ export const toolsData: ToolGroup[] = [
 				icon: 'kotlin'
 			},
 			{
-				name: 'Bash Shell',
-				description: 'Otomasi & Scripting Linux',
-				href: 'https://www.gnu.org/software/bash/',
-				icon: 'bash'
+				name: 'TypeScript',
+				description: 'Pengembangan aplikasi web dengan tipe statis',
+				href: 'https://www.typescriptlang.org',
+				icon: 'typescript'
 			},
 			{
-				name: 'Git',
-				description: 'Version Control System',
-				href: 'https://git-scm.com',
-				icon: 'git'
+				name: 'PHP',
+				description: 'Pengembangan backend dengan PHP 8',
+				href: 'https://www.php.net',
+				icon: 'logos:php'
 			}
 		]
 	},
 	{
-		title: 'Framework & Utilitas',
+		title: 'Framework',
 		tools: [
 			{
 				name: 'Svelte',
@@ -44,12 +44,29 @@ export const toolsData: ToolGroup[] = [
 				description: 'Framework CSS utility-first',
 				href: 'https://tailwindcss.com',
 				icon: 'tailwind css'
+			}
+		]
+	},
+	{
+		title: 'Development Tools',
+		tools: [
+			{
+				name: 'Git',
+				description: 'Version control system',
+				href: 'https://git-scm.com',
+				icon: 'git'
 			},
 			{
 				name: 'CMake',
 				description: 'Build system untuk C/C++',
 				href: 'https://cmake.org',
 				icon: 'cmake'
+			},
+			{
+				name: 'Bash Shell',
+				description: 'Otomasi & Scripting Linux',
+				href: 'https://www.gnu.org/software/bash/',
+				icon: 'bash'
 			}
 		]
 	},
@@ -69,9 +86,9 @@ export const toolsData: ToolGroup[] = [
 				icon: 'windows'
 			},
 			{
-				name: 'Virtual Environment',
-				description: 'Virtualisasi & Isolasi Server',
-				href: 'https://github.com/relvinarsenio',
+				name: 'Hyper-V',
+				description: 'Virtualisasi server dan mesin virtual Windows',
+				href: 'https://learn.microsoft.com/windows-server/virtualization/hyper-v/hyper-v-technology-overview',
 				icon: 'server'
 			},
 			{

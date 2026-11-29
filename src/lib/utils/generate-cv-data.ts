@@ -15,9 +15,7 @@ const projectTitleTranslations: Record<string, string> = {
 	'whereis for Windows': 'whereis untuk Windows'
 };
 const toolTranslations: Record<string, string> = {
-	'Bash Shell': 'Bash',
-	'Virtual Environment': 'Virtualisasi',
-	Networking: 'Jaringan Komputer'
+	'Bash Shell': 'Bash'
 };
 const monthTranslations: Record<string, string> = {
 	January: 'Januari',
