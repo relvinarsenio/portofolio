@@ -1,208 +1,114 @@
-# Portofolio Rizky Juniardi
+# Situs portofolio
 
-> Situs portofolio pribadi yang memuat profil, keahlian, proyek, publikasi, dan perjalanan belajar di bidang administrasi sistem, jaringan komputer, serta pengembangan perangkat lunak.
-
-Situs ini menggunakan tata letak responsif. Tema dapat mengikuti pengaturan sistem atau diatur ke mode terang maupun gelap.
-
-[![SvelteKit](https://img.shields.io/badge/SvelteKit-2.70.3-ff3e00?logo=svelte&logoColor=white)](https://svelte.dev/docs/kit)
-[![Svelte](https://img.shields.io/badge/Svelte-5.57.1-ff3e00?logo=svelte&logoColor=white)](https://svelte.dev/)
+[![SvelteKit](https://img.shields.io/badge/SvelteKit-3.1.1-ff3e00?logo=svelte&logoColor=white)](https://svelte.dev/docs/kit)
+[![Svelte](https://img.shields.io/badge/Svelte-5.59.2-ff3e00?logo=svelte&logoColor=white)](https://svelte.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3.5-06b6d4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-f38020?logo=cloudflare&logoColor=white)](https://developers.cloudflare.com/workers/)
-[![License](https://img.shields.io/badge/license-BSD--3--Clause-blue)](./LICENSE)
 
-<p align="center">
-  <a href="#fitur">Fitur</a> ·
-  <a href="#teknologi">Teknologi</a> ·
-  <a href="#menjalankan-proyek">Menjalankan Proyek</a> ·
-  <a href="#deployment">Deployment</a> ·
-  <a href="#lisensi">Lisensi</a>
-</p>
+Situs portofolio ini menggunakan SvelteKit dan berjalan di Cloudflare Workers. Direktori `src/` berisi halaman, data profil, kode server, dan aset CV. Pengunjung dapat melihat proyek dan publikasi, membaca riwayat pendidikan dan sertifikasi, lalu mengunduh CV PDF.
 
-| Status            | Keterangan                                            |
-| ----------------- | ----------------------------------------------------- |
-| Tahap             | Aktif dikembangkan                                    |
-| Target deployment | Cloudflare Workers                                    |
-| Fokus             | Portofolio, proyek, publikasi, dan profil profesional |
+## Halaman dan fitur
 
----
+| Halaman     | Isi                                                                                                                                                                                                             |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`         | Profil singkat dan status, fokus saat ini, proyek unggulan, alur belajar, pencapaian terbaru, serta kutipan.                                                                                                    |
+| `/projects` | Menampilkan proyek dan publikasi. Pengunjung dapat memfilter berdasarkan kategori dan jumlah item. Kartu memuat deskripsi yang bisa diperluas, tag teknologi, serta tautan repositori atau rilis jika tersedia. |
+| `/about`    | Biografi dan timeline proyek, pendidikan, sertifikasi, alat, minat, serta tautan kontak. Daftar isi menandai bagian yang sedang dibaca.                                                                         |
 
-## Fitur
+### Navigasi dan tampilan
 
-### Profil dan proyek
+- Tata letak menyesuaikan ukuran layar. Pada layar kecil, menu navigasi tampil ringkas.
+- Header menyediakan tema terang, gelap, atau sistem. Pilihan pengguna tersimpan di `localStorage`, sementara tema sistem mengikuti perubahan preferensi perangkat.
+- Tampilan header berubah saat halaman digulir. Tombol kembali ke atas menunjukkan posisi gulir dalam persen.
+- Sertifikat bergambar dapat dibuka dalam modal untuk diperbesar, digeser, atau diunduh.
+- Kartu proyek memakai gambar dari data proyek jika tersedia. Jika tidak, situs mencoba mengambil gambar Open Graph dari repositori GitHub.
 
-- Beranda merangkum profil, aktivitas, alur belajar, dan pencapaian terbaru.
-- Katalog proyek dan publikasi dengan filter berdasarkan kategori.
-- Kartu proyek yang menampilkan deskripsi, teknologi, tautan repository, dan tautan rilis jika tersedia.
-- Thumbnail proyek menggunakan metadata Open Graph dari repository GitHub. Server menyimpan hasilnya di Cloudflare KV dan memeriksa ulang cache setelah tujuh hari. Jika metadata gambar tidak tersedia, aplikasi menggunakan gambar Open Graph bawaan GitHub.
+### Endpoint dan metadata
 
-### Informasi profesional
+| Rute                 | Fungsi                                                                                                                                                                                                                                                   |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/api/cv`            | Menyajikan CV PDF. Permintaan tanpa parameter menampilkan PDF; parameter `uuid` membuat respons sebagai berkas unduhan.                                                                                                                                  |
+| `/og/{owner}/{repo}` | Mencari gambar Open Graph repositori GitHub, lalu mengalihkan ke gambar itu. Cache dianggap segar selama tujuh hari dan entri KV kedaluwarsa setelah 30 hari. Jika pengambilan gagal, situs memakai cache terakhir atau gambar Open Graph bawaan GitHub. |
+| `/sitemap.xml`       | Mencantumkan halaman Beranda, Proyek, dan Tentang.                                                                                                                                                                                                       |
+| `/robots.txt`        | Mengizinkan crawler mengakses situs dan mencantumkan URL sitemap.                                                                                                                                                                                        |
+| `/llms.txt`          | Menyediakan teks biasa berisi ringkasan profil, alat, proyek, timeline, dan tautan navigasi.                                                                                                                                                             |
 
-- Halaman Tentang Saya berisi daftar proyek, pendidikan, sertifikasi, alat, minat, dan informasi kontak.
-- Daftar isi interaktif yang mengikuti posisi pembaca saat menggulir halaman.
-- Pratinjau sertifikasi dalam modal dengan kontrol zoom dan navigasi.
-- Tombol unduh CV yang membuat nama berkas secara otomatis.
-
-### Pengalaman pengguna
-
-- Tema terang, gelap, atau mengikuti pengaturan sistem.
-- Tata letak menyesuaikan ukuran layar, kepadatan tampilan, dan resolusi perangkat.
-- Tombol Back to Top dengan indikator persentase posisi halaman.
-- Animasi transisi yang ringan dan tidak mengganggu navigasi.
-
-### SEO dan akses informasi
-
-- Metadata halaman, Open Graph, dan data terstruktur Schema.org.
-- Endpoint aplikasi menyediakan sitemap dan robots file.
-- Endpoint `/llms.txt` menyajikan ringkasan profil dan proyek untuk dibaca agen AI.
-
----
+Setiap halaman menetapkan judul, deskripsi, URL kanonis, metadata Open Graph, dan kartu Twitter. Layout membuat data terstruktur Schema.org bertipe `Person` dari profil dan alat.
 
 ## Teknologi
 
-| Kategori               | Teknologi                                                                 |
-| ---------------------- | ------------------------------------------------------------------------- |
-| Framework              | [SvelteKit](https://svelte.dev/docs/kit), [Svelte 5](https://svelte.dev/) |
-| Styling                | [Tailwind CSS v4](https://tailwindcss.com/)                               |
-| Deployment             | [Cloudflare Workers](https://workers.cloudflare.com/)                     |
-| Ikon                   | [Iconify](https://iconify.design/)                                        |
-| Tipografi              | Satoshi dan Inconsolata                                                   |
-| Optimasi gambar        | `@sveltejs/enhanced-img`                                                  |
-| Metadata               | `svelte-meta-tags`                                                        |
-| Pengolahan HTML        | `node-html-parser`                                                        |
-| Peralatan pengembangan | Bun, TypeScript, ESLint, Prettier, Wrangler                               |
+| Teknologi                                | Penggunaan                                                                                                  |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| SvelteKit 3, Svelte 5, TypeScript        | Menangani routing, halaman, dan komponen antarmuka.                                                         |
+| Tailwind CSS 4, Vite                     | Mengatur styling dan proses build.                                                                          |
+| `@sveltejs/adapter-cloudflare`, Wrangler | Mengatur build dan pengembangan lokal Cloudflare Workers, memeriksa tipe binding, dan melakukan deployment. |
+| Cloudflare KV                            | Menyimpan cache gambar Open Graph melalui binding `OG_CACHE`.                                               |
+| `svelte-meta-tags`                       | Mengelola metadata halaman, Open Graph, Twitter, dan JSON-LD.                                               |
+| `@sveltejs/enhanced-img`, Iconify        | Memproses gambar statis dan menyediakan ikon antarmuka.                                                     |
+| Typst                                    | Menghasilkan CV PDF dari data portofolio.                                                                   |
 
----
-
-## Menjalankan proyek
-
-### Prasyarat
-
-Pastikan perangkat telah memiliki:
-
-- [Bun](https://bun.sh/)
-- Node.js yang kompatibel dengan versi SvelteKit yang digunakan
-- Akun Cloudflare jika ingin melakukan deployment
-
-### Instalasi
-
-```bash
-bun install
-```
-
-### Menjalankan server pengembangan
-
-```bash
-bun run dev
-```
-
-Setelah server berjalan, buka alamat yang ditampilkan di terminal, biasanya `http://localhost:5173`.
-
-### Pemeriksaan kode
-
-```bash
-# Pemeriksaan tipe TypeScript dan Svelte
-bun run check
-
-# Menjalankan linter
-bun run lint
-
-# Memformat kode
-bun run format
-```
-
-### Build dan preview
-
-```bash
-# Membuat build produksi
-bun run build
-
-# Menjalankan hasil build secara lokal
-bun run preview
-```
-
-Build otomatis menghasilkan PDF CV dari data di `src/lib/data/` dengan template `src/lib/assets/cv.typ`. Untuk membuat ulang PDF tanpa membangun aplikasi, jalankan `bun run cv:generate`.
-
-### Membersihkan output
-
-```bash
-bun run clean
-```
-
-Perintah ini digunakan untuk membersihkan cache dan output pengembangan seperti `.svelte-kit`, `.wrangler`, dan `build`.
-
----
-
-## Deployment
-
-Build proyek ini menggunakan adapter Cloudflare sehingga hasil produksinya dapat dijalankan sebagai Worker.
-
-```bash
-# Membuat build produksi
-bun run build
-
-# Menjalankan Worker secara lokal
-bun run preview
-```
-
-Untuk mengunggah hasil build ke akun Cloudflare, gunakan Wrangler setelah autentikasi:
-
-```bash
-bunx wrangler login
-bunx wrangler deploy
-```
-
-> [!NOTE]
-> Pastikan konfigurasi Worker dan akun Cloudflare sudah siap sebelum menjalankan `wrangler deploy`. Lihat [dokumentasi deployment SvelteKit ke Cloudflare](https://developers.cloudflare.com/workers/framework-guides/web-apps/sveltekit/) untuk konfigurasi yang lebih lengkap.
-
----
-
-## Struktur proyek
-
-Struktur utama berada di dalam direktori `src/`:
+## Struktur sumber
 
 ```text
 src/
-├── app.d.ts
-├── app.html
-├── hooks.server.ts
 ├── lib/
-│   ├── components/
-│   │   ├── layout/
-│   │   └── ui/
-│   ├── data/
-│   ├── features/
-│   ├── server/
-│   ├── state/
-│   └── types.ts
+│   ├── assets/       # Template Typst, font, gambar, dan PDF CV
+│   ├── components/  # Komponen layout dan UI yang digunakan ulang
+│   ├── data/        # Profil, proyek, pendidikan, sertifikat, alat, dan tautan
+│   ├── features/    # Komponen proyek, timeline, sertifikat, dan alat
+│   ├── server/      # Pengambilan metadata repositori GitHub dan cache KV
+│   ├── state/       # State tema
+│   └── utils/       # Generator CV dan fungsi pendukung
 └── routes/
-    ├── +layout.svelte
-    ├── +layout.server.ts
-    ├── +layout.ts
-    ├── +page.svelte
-    ├── about/
-    ├── api/cv/
-    ├── projects/
-    ├── llms.txt/
-    ├── robots.txt/
-    └── sitemap.xml/
+    ├── about/       # Halaman Tentang
+    ├── api/cv/      # Endpoint CV PDF
+    ├── llms.txt/    # Ringkasan teks untuk pembaca otomatis
+    ├── og/          # Endpoint gambar Open Graph repositori
+    ├── projects/    # Katalog proyek
+    ├── robots.txt/  # Aturan crawler
+    └── sitemap.xml/ # Sitemap XML
 ```
 
-<details>
-<summary>Ringkasan direktori</summary>
+Data halaman berada di `src/lib/data/`. Generator CV membaca data tersebut dan menyiapkan `.svelte-kit/cv-data.json`; `src/lib/assets/cv.typ` lalu menggunakannya untuk membuat PDF. `vite.config.ts` memasang adapter Cloudflare. `wrangler.jsonc` mengatur Worker, aset statis, dan binding KV.
 
-| Direktori                    | Kegunaan                                                          |
-| ---------------------------- | ----------------------------------------------------------------- |
-| `src/lib/data/`              | Data profil, proyek, pendidikan, sertifikasi, alat, dan aktivitas |
-| `src/lib/components/layout/` | Komponen navigasi dan tata letak halaman                          |
-| `src/lib/components/ui/`     | Komponen antarmuka yang dapat digunakan kembali                   |
-| `src/lib/features/`          | Fitur khusus seperti proyek, sertifikasi, timeline, dan alat      |
-| `src/lib/server/`            | Logika yang hanya dijalankan di sisi server                       |
-| `src/lib/state/`             | State aplikasi, termasuk pengaturan tema                          |
-| `src/routes/`                | Halaman, endpoint, dan konfigurasi routing                        |
+## Menjalankan secara lokal
 
-</details>
+Pasang [Bun](https://bun.sh/) untuk mengelola dependensi dan menjalankan skrip proyek.
 
----
+```bash
+bun install
+bun run dev
+```
+
+Jalankan `bun run dev` untuk memulai server pengembangan Vite. Skrip proyek lainnya:
+
+| Perintah              | Fungsi                                                                                                                   |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `bun run check`       | Memeriksa tipe Wrangler dan menjalankan `svelte-check`.                                                                  |
+| `bun run check:watch` | Menjalankan `svelte-check` sambil memantau perubahan.                                                                    |
+| `bun run lint`        | Memeriksa format dengan Prettier, lalu menjalankan ESLint.                                                               |
+| `bun run format`      | Memformat berkas dengan Prettier dan menulis perubahan ke berkas.                                                        |
+| `bun run cv:generate` | Membuat data CV dan mengompilasi `src/lib/assets/cv.pdf` dengan Typst.                                                   |
+| `bun run build`       | Membuat CV, memeriksa tipe Wrangler, lalu membangun aplikasi.                                                            |
+| `bun run preview`     | Menjalankan hasil build dengan Wrangler pada port `4173`. Build harus tersedia lebih dulu.                               |
+| `bun run build:all`   | Menjalankan format, lint, pemeriksaan tipe, lalu build. Langkah format dapat mengubah berkas.                            |
+| `bun run gen`         | Membuat atau memperbarui deklarasi tipe Cloudflare dengan Wrangler.                                                      |
+| `bun run clean`       | Menghapus output build dan cache lokal seperti `.svelte-kit`, `.wrangler`, `build`, `.output`, dan `node_modules/.vite`. |
+
+## Deploy ke Cloudflare Workers
+
+`wrangler.jsonc` mengatur binding KV bernama `OG_CACHE`. Pastikan akun Cloudflare tujuan memiliki namespace KV dengan ID yang tercantum di konfigurasi. Jika deploy ke akun lain, ganti ID tersebut dengan ID namespace akun itu.
+
+Login ke Cloudflare, buat build produksi, lalu deploy Worker:
+
+```bash
+bunx wrangler login
+bun run build
+bunx wrangler deploy
+```
+
+Setelah `bun run build`, jalankan `bun run preview` untuk menguji Worker secara lokal. Baca [panduan adapter Cloudflare untuk SvelteKit](https://developers.cloudflare.com/workers/framework-guides/web-apps/sveltekit/) untuk detail platform dan adapter.
 
 ## Lisensi
 
-Project ini dirilis di bawah [BSD 3-Clause License](./LICENSE).
+[BSD 3-Clause](./LICENSE).

@@ -66,11 +66,8 @@
 		</div>
 
 		{#if siteConfig.status}
-			<a
-				href={contactsData.github.href}
-				target="_blank"
-				rel="external noopener noreferrer"
-				class="group mt-0.5 flex w-fit shrink-0 flex-row items-center gap-x-2 rounded-full border border-border/80 bg-muted/60 px-3.5 py-1 text-xs whitespace-nowrap text-muted-foreground shadow-xs transition-all hover:border-foreground/20 hover:bg-muted"
+			<div
+				class="group mt-0.5 flex w-fit shrink-0 flex-row items-center gap-x-2 rounded-full border border-border/80 bg-muted/60 px-3.5 py-1 text-xs whitespace-nowrap text-muted-foreground shadow-xs"
 			>
 				<span class="relative flex size-2 shrink-0 items-center justify-center" aria-hidden="true">
 					<span class="absolute size-2.5 animate-ping rounded-full bg-emerald-500 opacity-75"
@@ -78,7 +75,7 @@
 					<span class="size-2 rounded-full bg-emerald-500"></span>
 				</span>
 				<span class="whitespace-nowrap">{siteConfig.status}</span>
-			</a>
+			</div>
 		{/if}
 
 		<nav class="mt-2 flex flex-wrap items-center justify-center gap-2" aria-label="Aksi cepat">
