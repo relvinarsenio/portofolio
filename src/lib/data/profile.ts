@@ -1,12 +1,6 @@
-import { certificatesData } from './certificates';
+import { networkTechnicianCertificate } from './certificates';
 import { projectsData } from './projects';
-import type {
-	ActivityItem,
-	LearningTrackItem,
-	MilestoneItem,
-	InterestItem,
-	SpecialLinkItem
-} from '$lib/types';
+import type { ActivityItem, LearningTrackItem, MilestoneItem, InterestItem } from '$lib/types';
 
 export const nowActivities: ActivityItem[] = [
 	{
@@ -20,9 +14,9 @@ export const nowActivities: ActivityItem[] = [
 		desc: 'Mengembangkan tools benchmarking disk I/O asinkron (io_uring) dan diagnostik sistem berbasis C++23.'
 	},
 	{
-		icon: certificatesData[0].icon ?? 'certificate',
+		icon: networkTechnicianCertificate.icon ?? 'certificate',
 		title: 'Networking & Infrastructure',
-		desc: `Memegang sertifikasi ${certificatesData[0].title} dari ${certificatesData[0].issuer} (${certificatesData[0].date}) dan mendalami konfigurasi routing, switching, serta jaringan komputer.`
+		desc: `Memegang sertifikasi ${networkTechnicianCertificate.title} dari ${networkTechnicianCertificate.issuer} (${networkTechnicianCertificate.date}) dan mendalami konfigurasi routing, switching, serta jaringan komputer.`
 	}
 ];
 
@@ -52,10 +46,10 @@ export const learningTracks: LearningTrackItem[] = [
 
 export const recentMilestones: MilestoneItem[] = [
 	{
-		year: certificatesData[0].date,
-		icon: certificatesData[0].icon ?? 'certificate',
-		title: certificatesData[0].title,
-		detail: `${certificatesData[0].issuer} — ${certificatesData[0].description ?? ''}`
+		year: networkTechnicianCertificate.date,
+		icon: networkTechnicianCertificate.icon ?? 'certificate',
+		title: networkTechnicianCertificate.title,
+		detail: `${networkTechnicianCertificate.issuer} — ${networkTechnicianCertificate.description ?? ''}`
 	},
 	...projectsData.flatMap((project) =>
 		project.milestone
@@ -86,26 +80,5 @@ export const interestsData: InterestItem[] = [
 		icon: 'code',
 		title: 'C++ & System Tooling',
 		desc: 'C++23 saya gunakan untuk system programming, multithreading, dan membuat CLI tools.'
-	}
-];
-
-export const specialLinksData: SpecialLinkItem[] = [
-	{
-		name: 'GitHub',
-		intro: 'Repositori & Proyek Open Source',
-		href: 'https://github.com/relvinarsenio',
-		avatar: 'https://github.com/relvinarsenio.png'
-	},
-	{
-		name: 'LinkedIn',
-		intro: 'Jejaring Profesional & Karir',
-		href: 'https://www.linkedin.com/in/rizky-juniardi',
-		icon: 'linkedin'
-	},
-	{
-		name: 'Email',
-		intro: 'work.rizkyjuniardi@gmail.com',
-		href: 'mailto:work.rizkyjuniardi@gmail.com',
-		icon: 'mail'
 	}
 ];

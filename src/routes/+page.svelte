@@ -2,6 +2,7 @@
 	import { resolve } from '$app/paths';
 	import {
 		siteConfig,
+		contactsData,
 		projectsData,
 		nowActivities,
 		learningTracks,
@@ -20,10 +21,7 @@
 
 	const projects = $derived(data.projects ?? projectsData);
 	const spotlightProjects = $derived(projects.filter((p) => p.featured));
-	const githubUrl = $derived(
-		siteConfig.footer.social.find((s) => s.label.toLowerCase() === 'github')?.href ??
-			siteConfig.statusUrl
-	);
+	const githubUrl = contactsData.github.href;
 </script>
 
 <div class="flex w-full flex-col items-center">
@@ -69,7 +67,7 @@
 
 		{#if siteConfig.status}
 			<a
-				href={siteConfig.statusUrl || '#'}
+				href={contactsData.github.href}
 				target="_blank"
 				rel="external noopener noreferrer"
 				class="group mt-0.5 flex w-fit shrink-0 flex-row items-center gap-x-2 rounded-full border border-border/80 bg-muted/60 px-3.5 py-1 text-xs whitespace-nowrap text-muted-foreground shadow-xs transition-all hover:border-foreground/20 hover:bg-muted"

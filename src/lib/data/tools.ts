@@ -1,4 +1,5 @@
 import type { ToolGroup } from '$lib/types';
+import { contactsData } from './contacts';
 
 export const toolsData: ToolGroup[] = [
 	{
@@ -100,7 +101,7 @@ export const toolsData: ToolGroup[] = [
 			{
 				name: 'Networking',
 				description: 'Administrasi Jaringan & Routing',
-				href: 'https://github.com/relvinarsenio',
+				href: contactsData.github.href,
 				icon: 'network'
 			},
 			{

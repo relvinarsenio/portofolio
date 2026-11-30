@@ -24,10 +24,10 @@ export interface SpecialLinkItem {
 export interface SiteConfig {
 	title: string;
 	author: string;
+	jobTitle: string;
 	description: string;
 	location: string;
 	status: string;
-	statusUrl?: string;
 	cvUrl?: string;
 	avatar: EnhancedImage;
 	bio: string[];
@@ -37,7 +37,6 @@ export interface SiteConfig {
 	footer: {
 		year: number;
 		credits: boolean;
-		social: SocialLink[];
 		links?: { title: string; link: string }[];
 	};
 }

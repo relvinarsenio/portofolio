@@ -61,6 +61,9 @@ try {
 	const { siteConfig } = (await server.ssrLoadModule(
 		'/src/lib/data/site.ts'
 	)) as typeof import('../data/site');
+	const { contactsData } = (await server.ssrLoadModule(
+		'/src/lib/data/contacts.ts'
+	)) as typeof import('../data/contacts');
 	const { educationData } = (await server.ssrLoadModule(
 		'/src/lib/data/education.ts'
 	)) as typeof import('../data/education');
@@ -73,25 +76,13 @@ try {
 	const { toolsData } = (await server.ssrLoadModule(
 		'/src/lib/data/tools.ts'
 	)) as typeof import('../data/tools');
-	const socialLinks = siteConfig.footer.social;
-
-	function socialHref(label: string): string {
-		const href = socialLinks.find((social) => social.label === label)?.href;
-
-		if (!href) {
-			throw new Error(`Tautan ${label} tidak ditemukan pada data situs.`);
-		}
-
-		return href;
-	}
-
 	const cvData = {
 		author: siteConfig.author,
 		location: siteConfig.location,
 		phone: '+62895640463626',
-		email: socialHref('Email').replace(/^mailto:/, ''),
-		github: socialHref('GitHub'),
-		linkedin: socialHref('LinkedIn'),
+		email: contactsData.email.href.replace(/^mailto:/, ''),
+		github: contactsData.github.href,
+		linkedin: contactsData.linkedin.href,
 		summary: siteConfig.bio,
 		education: educationData.map(({ title, role, date, location, description }) => {
 			const ipk = role.match(/\(IPK:\s*([\d.]+)\)/i);
