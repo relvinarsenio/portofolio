@@ -2,56 +2,12 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
+import { buildCvData } from './build-cv-data';
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
-const roleTranslations: Record<string, string> = {
-	'Proyek Tugas Akhir': 'Proyek Tugas Akhir',
-	'Windows Application Development': 'Pengembangan Aplikasi Windows',
-	'Mobile & Digital Forensic Project': 'Proyek Aplikasi Seluler & Forensik Digital',
-	'Backend & Linux Development': 'Pengembangan Backend & Linux',
-	'Web Application Development': 'Pengembangan Aplikasi Web'
-};
-const projectTitleTranslations: Record<string, string> = {
-	'whereis for Windows': 'whereis untuk Windows'
-};
-const toolTranslations: Record<string, string> = {
-	'Bash Shell': 'Bash'
-};
-const monthTranslations: Record<string, string> = {
-	January: 'Januari',
-	February: 'Februari',
-	March: 'Maret',
-	April: 'April',
-	May: 'Mei',
-	June: 'Juni',
-	July: 'Juli',
-	August: 'Agustus',
-	September: 'September',
-	October: 'Oktober',
-	November: 'November',
-	December: 'Desember'
-};
-
-function localizeDate(date: string): string {
-	return date
-		.replace(
-			/\b(January|February|March|April|May|June|July|August|September|October|November|December)\b/g,
-			(month) => monthTranslations[month]
-		)
-		.replace(/\s*-\s*/g, ' – ');
-}
-
-function translateRole(role: string): string {
-	const translatedRole = roleTranslations[role];
-
-	if (!translatedRole) {
-		throw new Error(`Label peran proyek belum diterjemahkan: ${role}`);
-	}
-
-	return translatedRole;
-}
 
 const server = await createServer({
+	root: projectRoot,
 	configFile: resolve(projectRoot, 'vite.config.ts'),
 	server: { middlewareMode: true },
 	appType: 'custom'
@@ -76,78 +32,19 @@ try {
 	const { toolsData } = (await server.ssrLoadModule(
 		'/src/lib/data/tools.ts'
 	)) as typeof import('../data/tools');
-	const cvData = {
-		author: siteConfig.author,
-		location: siteConfig.location,
-		phone: '+62895640463626',
-		email: contactsData.email.href.replace(/^mailto:/, ''),
-		github: contactsData.github.href,
-		linkedin: contactsData.linkedin.href,
-		summary: siteConfig.bio,
-		education: educationData.map(({ title, role, date, location, description }) => {
-			const ipk = role.match(/\(IPK:\s*([\d.]+)\)/i);
 
-			return {
-				institution: title,
-				degree: role.replace(/\s*\(IPK:\s*[\d.]+\)/i, ''),
-				location,
-				date: localizeDate(date),
-				gpa: ipk?.[1].replace('.', ',') ?? '',
-				details: description
-			};
-		}),
-		projects: projectsData.flatMap(({ title, timeline }) => {
-			if (!timeline) {
-				return [];
-			}
-
-			const [start, end = ''] = localizeDate(timeline.date).split(' – ');
-
-			return [
-				{
-					role: translateRole(timeline.role),
-					title:
-						projectTitleTranslations[title.split(' — ')[0] ?? title] ??
-						title.split(' — ')[0] ??
-						title,
-					start,
-					end,
-					highlights: timeline.highlights
-				}
-			];
-		}),
-		publications: projectsData.flatMap(({ publication, href, tags }) => {
-			if (!publication || !href) {
-				return [];
-			}
-
-			const accreditation = tags?.find((tag) => /^SINTA \d+$/.test(tag));
-
-			return [
-				{
-					title: publication.title.replace('Linux asynchronous I/O', 'linux asynchronous I/O'),
-					doi: publication.doi,
-					journal: publication.journal.split(':')[0]?.trim() ?? publication.journal,
-					published: publication.published,
-					accreditation: accreditation?.replace('SINTA', 'Sinta') ?? ''
-				}
-			];
-		}),
-		certificates: certificatesData.map(({ title, issuer, date, description }) => ({
-			title,
-			issuer,
-			date,
-			description: Array.isArray(description) ? description.join(' ') : (description ?? '')
-		})),
-		skills: toolsData.map(({ title, tools }) => ({
-			title,
-			tools: tools.map(({ name }) => toolTranslations[name] ?? name)
-		}))
-	};
+	const cvData = buildCvData({
+		siteConfig,
+		contactsData,
+		educationData,
+		certificatesData,
+		projectsData,
+		toolsData
+	});
 
 	const outputPath = resolve(projectRoot, '.svelte-kit/cv-data.json');
 	await mkdir(resolve(projectRoot, '.svelte-kit'), { recursive: true });
-	await writeFile(outputPath, JSON.stringify(cvData));
+	await writeFile(outputPath, `${JSON.stringify(cvData, null, '\t')}\n`, 'utf8');
 } finally {
 	await server.close();
 }
