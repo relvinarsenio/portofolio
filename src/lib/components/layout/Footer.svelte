@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { siteConfig } from '$lib/data';
+	import { siteConfig, socialLinksData } from '$lib/data';
 	import Icon from '$lib/components/ui/Icon.svelte';
 </script>
 
@@ -41,7 +41,7 @@
 		<!-- Right: Social Links Navigation -->
 		<nav aria-label="Social media links">
 			<ul class="flex items-center gap-x-2">
-				{#each siteConfig.footer.social as item (item.label)}
+				{#each socialLinksData as item (item.label)}
 					<li>
 						<a
 							href={item.href}

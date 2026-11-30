@@ -1,4 +1,3 @@
-import jutiBanner from '$lib/assets/publication-juti.svg';
 import type { ProjectItem, TimelineItem } from '$lib/types';
 
 export const projectsData: readonly ProjectItem[] = [
@@ -12,19 +11,19 @@ export const projectsData: readonly ProjectItem[] = [
 		tags: ['C++23', 'Linux', 'io_uring', 'CLI', 'System'],
 		featured: true,
 		milestone: {
-			year: '2024',
+			year: '2026',
 			icon: 'cpp',
 			detail:
 				'Membangun CLI benchmarking disk I/O io_uring dan pengujian latency/throughput jaringan server real-time.'
 		},
 		timeline: {
-			role: 'Tugas Akhir & Publikasi Jurnal',
-			date: '2024',
+			role: 'Proyek Tugas Akhir',
+			date: '2026',
 			order: 1,
 			highlights: [
-				'Merancang dan membangun CLI tool untuk benchmarking dan diagnostik sistem Linux berbasis C++23.',
-				'Mengukur performa disk I/O menggunakan io_uring dan flag O_DIRECT.',
-				'Menguji koneksi server secara real-time, termasuk kecepatan unduh dan unggah, latensi, serta packet loss.'
+				'Merancang dan membangun alat baris perintah berbasis C++23 untuk pengujian kinerja dan diagnosis sistem Linux.',
+				'Mengukur kinerja baca/tulis disk menggunakan io_uring dan opsi O_DIRECT.',
+				'Menguji koneksi server secara langsung, meliputi kecepatan unduh dan unggah, latensi, serta kehilangan paket.'
 			]
 		}
 	},
@@ -41,9 +40,9 @@ export const projectsData: readonly ProjectItem[] = [
 			date: '2026',
 			order: 2,
 			highlights: [
-				'Mengembangkan versi Windows dari utilitas whereis dengan C++23 dan Win32 API untuk mencari executable, file manual, serta direktori source.',
-				'Pencarian mencakup PATH, PATHEXT, dan Registry App Paths.',
-				'Menyiapkan preset CMake dan tes CTest untuk opsi command-line, path yang mengandung spasi, serta nama file Unicode.'
+				'Mengembangkan versi Windows dari utilitas whereis menggunakan C++23 dan Win32 API untuk mencari berkas executable, berkas panduan, serta direktori kode sumber.',
+				'Pencarian menggunakan PATH, PATHEXT, dan Registry App Paths.',
+				'Menyiapkan preset CMake dan pengujian CTest untuk opsi baris perintah, jalur berisi spasi, serta nama berkas Unicode.'
 			]
 		}
 	},
@@ -54,29 +53,40 @@ export const projectsData: readonly ProjectItem[] = [
 		href: 'https://juti.if.its.ac.id/index.php/juti/article/view/1539',
 		category: 'Publikasi',
 		tags: ['JUTI Journal', 'Research Paper', 'SINTA 3', 'io_uring'],
-		image: jutiBanner,
+		imageId: 'juti-banner',
 		featured: true,
+		publication: {
+			authors: ['Rahmalia Syahputri', 'Rizky Juniardi'],
+			title:
+				'Evaluating deterministic asynchronous disk benchmarking using the Linux asynchronous I/O',
+			journal: 'JUTI: Jurnal Ilmiah Teknologi Informasi',
+			doi: '10.12962/j24068535.v24i2.a1539',
+			published: '2026',
+			volume: '24',
+			issue: '2',
+			pages: '286–307'
+		},
 		milestone: {
-			year: '2024',
+			year: '2026',
 			icon: 'document',
 			detail: 'Mempublikasikan riset ilmiah pada Jurnal JUTI (Vol. 24, Issue 2).'
 		}
 	},
 	{
-		title: 'SecureChat Pro — RSA Encrypted Chat App',
+		title: 'SecureChat Pro — RSA & Digital Forensics Demo',
 		description:
-			'Aplikasi Android dengan implementasi enkripsi RSA 512-bit untuk penyimpanan log pesan lokal yang aman, serta simulasi skenario eksfiltrasi data saat debugging untuk analisis forensik digital.',
+			'Aplikasi Android untuk demonstrasi chat dengan enkripsi RSA 512-bit dan simulasi pengiriman plaintext ke server uji untuk analisis forensik digital.',
 		href: 'https://github.com/relvinarsenio/SecureChatPro',
 		github: 'https://github.com/relvinarsenio/SecureChatPro',
 		category: 'Program',
-		tags: ['Android', 'Kotlin', 'RSA Encryption', 'Digital Forensics'],
+		tags: ['Android', 'Kotlin', 'RSA Encryption', 'Digital Forensics Demo'],
 		timeline: {
 			role: 'Mobile & Digital Forensic Project',
-			date: '2023 - 2024',
-			order: 5,
+			date: '2025 - 2026',
+			order: 3,
 			highlights: [
-				'Mengembangkan aplikasi Android untuk demonstrasi enkripsi RSA 512-bit pada penyimpanan log pesan lokal.',
-				'Menyimulasikan eksfiltrasi data dalam mode debugging untuk analisis forensik digital.'
+				'Mengembangkan aplikasi Android untuk demonstrasi percakapan dengan enkripsi RSA 512-bit.',
+				'Menyimulasikan pengiriman teks tanpa enkripsi ke server uji untuk analisis forensik digital.'
 			]
 		}
 	},
@@ -91,11 +101,11 @@ export const projectsData: readonly ProjectItem[] = [
 		timeline: {
 			role: 'Backend & Linux Development',
 			date: '2025',
-			order: 3,
+			order: 4,
 			highlights: [
-				'Mengembangkan dashboard berbasis PHP untuk memantau load average, penggunaan memori dan disk Linux, serta konektivitas MySQL/MariaDB.',
-				'Menambahkan deteksi otomatis direktori project dan custom HTTP error pages untuk Nginx.',
-				'Mengintegrasikan dashboard dengan lingkungan Linux menggunakan PHP, Nginx, dan MySQL.'
+				'Mengembangkan dasbor PHP untuk memantau rata-rata beban sistem, penggunaan memori dan disk di Linux, serta konektivitas MySQL/MariaDB.',
+				'Menambahkan deteksi otomatis direktori proyek serta halaman kesalahan HTTP kustom pada Nginx.',
+				'Mengintegrasikan dasbor dengan lingkungan Linux menggunakan PHP, Nginx, dan MySQL.'
 			]
 		}
 	},
@@ -109,12 +119,12 @@ export const projectsData: readonly ProjectItem[] = [
 		tags: ['Svelte 5', 'Tailwind CSS v4', 'Vite 7', 'Cloudflare Pages'],
 		timeline: {
 			role: 'Web Application Development',
-			date: '2024',
-			order: 4,
+			date: '2025',
+			order: 5,
 			highlights: [
 				'Mengembangkan simulasi halaman blokir Internet Positif / Komdigi Trust+ menggunakan Svelte 5 dan Tailwind CSS v4.',
-				'Mengimplementasikan dynamic domain detection dan responsive interface.',
-				'Menggunakan Vite 7 sebagai build tooling dan Cloudflare Pages untuk deployment.'
+				'Menambahkan deteksi domain dinamis dan antarmuka responsif.',
+				'Menggunakan Vite 7 untuk proses build dan Cloudflare Pages untuk penerapan.'
 			]
 		}
 	}

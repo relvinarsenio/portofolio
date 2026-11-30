@@ -1,3 +1,4 @@
+import type { ImageId } from '$lib/data/images';
 import type { RouteId } from '$app/types';
 
 export type PageRoute = Extract<RouteId, '/' | '/about' | '/projects'>;
@@ -24,10 +25,10 @@ export interface SpecialLinkItem {
 export interface SiteConfig {
 	title: string;
 	author: string;
+	jobTitle: string;
 	description: string;
 	location: string;
 	status: string;
-	statusUrl?: string;
 	cvUrl?: string;
 	avatar: EnhancedImage;
 	bio: string[];
@@ -37,7 +38,6 @@ export interface SiteConfig {
 	footer: {
 		year: number;
 		credits: boolean;
-		social: SocialLink[];
 		links?: { title: string; link: string }[];
 	};
 }
@@ -64,6 +64,17 @@ export interface ProjectMilestone {
 	readonly detail: string;
 }
 
+export interface ProjectPublication {
+	readonly authors: readonly string[];
+	readonly title: string;
+	readonly journal: string;
+	readonly doi: string;
+	readonly published: string;
+	readonly volume: string;
+	readonly issue: string;
+	readonly pages: string;
+}
+
 export interface ProjectItem {
 	readonly title: string;
 	readonly description: string;
@@ -74,9 +85,11 @@ export interface ProjectItem {
 	readonly tags?: readonly string[];
 	readonly stars?: number;
 	readonly image?: EnhancedImage;
+	readonly imageId?: ImageId<'projects'>;
 	readonly featured?: boolean;
 	readonly timeline?: ProjectTimeline;
 	readonly milestone?: ProjectMilestone;
+	readonly publication?: ProjectPublication;
 }
 
 export interface TimelineItem {
@@ -96,7 +109,7 @@ export interface CertificateItem {
 	credentialId?: string;
 	description?: string | string[];
 	icon?: string;
-	image?: EnhancedImage;
+	image?: ImageId<'certificates'>;
 }
 
 export interface ToolItem {

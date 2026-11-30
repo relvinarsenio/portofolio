@@ -1,20 +1,27 @@
 import type { SiteConfig } from '$lib/types';
-import { certificatesData } from './certificates';
-import photoProfile from '$lib/assets/photo-profile.jpeg?enhanced';
+import photoProfile from '$lib/assets/photo-profile.jpeg?url';
+import { contactsData } from './contacts';
+import {
+	juniorNetworkAdministratorCertificate,
+	networkTechnicianCertificate
+} from './certificates';
+import { undergraduateEducation } from './education';
+
+const jobTitle = 'System Administrator & C++ Developer';
+const degree = undergraduateEducation.role.replace(/\s*\(IPK:[^)]+\)/, '');
 
 export const siteConfig: SiteConfig = {
 	title: 'Portofolio',
 	author: 'Rizky Juniardi',
-	description: 'System Administrator & C++ Developer',
+	jobTitle,
+	description: jobTitle,
 	location: 'Lampung, Indonesia',
 	status: 'Menerima Peluang Kerja',
-	statusUrl: 'https://github.com/relvinarsenio',
 	cvUrl: '/api/cv',
 	avatar: photoProfile,
 	bio: [
-		'Saya berpengalaman mengelola sistem Linux dan server, termasuk lingkungan virtual dengan Hyper-V.',
-		'Saya menggunakan C++ dan Git untuk mengembangkan perangkat lunak. Beberapa proyek saya berkaitan dengan system programming dan utilitas untuk Linux maupun Windows.',
-		`Saya memegang sertifikasi ${certificatesData[0].title} dari ${certificatesData[0].issuer} (${certificatesData[0].date}). Minat saya juga mencakup administrasi sistem, jaringan komputer, dan pengembangan perangkat lunak.`
+		`Lulusan ${degree} dari ${undergraduateEducation.title} dengan minat pada administrasi server dan jaringan, pengembangan perangkat lunak, serta infrastruktur cloud.`,
+		`Memiliki sertifikasi ${networkTechnicianCertificate.title} dari ${networkTechnicianCertificate.issuer} dan ${juniorNetworkAdministratorCertificate.title} dari ${juniorNetworkAdministratorCertificate.issuer}. Saya juga mendalami virtualisasi server, khususnya menggunakan Hyper-V.`
 	],
 	header: {
 		menu: [
@@ -26,13 +33,8 @@ export const siteConfig: SiteConfig = {
 	footer: {
 		year: new Date().getFullYear(),
 		credits: true,
-		social: [
-			{ icon: 'github', label: 'GitHub', href: 'https://github.com/relvinarsenio' },
-			{ icon: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/rizky-juniardi' },
-			{ icon: 'mail', label: 'Email', href: 'mailto:work.rizkyjuniardi@gmail.com' }
-		],
 		links: [
-			{ title: 'Profil GitHub', link: 'https://github.com/relvinarsenio' },
+			{ title: 'Profil GitHub', link: contactsData.github.href },
 			{ title: 'Tentang Saya', link: '/about' }
 		]
 	}

@@ -292,7 +292,7 @@ export function resolveOgImage(
 
 export function getEnrichedProjects(): ProjectItem[] {
 	return projectsData.map((project) => {
-		if (project.image || !project.github) return project;
+		if (project.image || project.imageId || !project.github) return project;
 
 		const repo = parseGitHubRepoUrl(project.github);
 		if (!repo) return project;

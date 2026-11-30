@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Icon from '$lib/components/ui/Icon.svelte';
+	import { images } from '$lib/data/images';
 	import { getGitHubOgImageUrlFromUrl } from '$lib/utils/github';
 	import type { ProjectItem } from '$lib/types';
 
@@ -15,9 +16,11 @@
 
 	const isCompact = $derived(variant === 'compact');
 	const displayImageUrl = $derived(
-		typeof project.image === 'string'
-			? project.image
-			: (project.image?.img?.src ??
+		project.imageId
+			? images.projects[project.imageId]
+			: typeof project.image === 'string'
+				? project.image
+				: (project.image?.img?.src ??
 					(project.github ? getGitHubOgImageUrlFromUrl(project.github) : undefined))
 	);
 

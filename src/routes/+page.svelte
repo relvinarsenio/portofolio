@@ -1,7 +1,9 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { images } from '$lib/data/images';
 	import {
 		siteConfig,
+		contactsData,
 		projectsData,
 		nowActivities,
 		learningTracks,
@@ -20,10 +22,7 @@
 
 	const projects = $derived(data.projects ?? projectsData);
 	const spotlightProjects = $derived(projects.filter((p) => p.featured));
-	const githubUrl = $derived(
-		siteConfig.footer.social.find((s) => s.label.toLowerCase() === 'github')?.href ??
-			siteConfig.statusUrl
-	);
+	const githubUrl = contactsData.github.href;
 </script>
 
 <div class="flex w-full flex-col items-center">
@@ -33,7 +32,7 @@
 	>
 		<figure class="m-0">
 			<enhanced:img
-				src={siteConfig.avatar}
+				src={images.profile.avatar}
 				alt={siteConfig.author}
 				class="size-32 rounded-full border border-border/80 object-cover p-1.5 shadow-sm sm:size-36 md:size-40"
 				loading="eager"
@@ -68,11 +67,8 @@
 		</div>
 
 		{#if siteConfig.status}
-			<a
-				href={siteConfig.statusUrl || '#'}
-				target="_blank"
-				rel="external noopener noreferrer"
-				class="group mt-0.5 flex w-fit shrink-0 flex-row items-center gap-x-2 rounded-full border border-border/80 bg-muted/60 px-3.5 py-1 text-xs whitespace-nowrap text-muted-foreground shadow-xs transition-all hover:border-foreground/20 hover:bg-muted"
+			<div
+				class="group mt-0.5 flex w-fit shrink-0 flex-row items-center gap-x-2 rounded-full border border-border/80 bg-muted/60 px-3.5 py-1 text-xs whitespace-nowrap text-muted-foreground shadow-xs"
 			>
 				<span class="relative flex size-2 shrink-0 items-center justify-center" aria-hidden="true">
 					<span class="absolute size-2.5 animate-ping rounded-full bg-emerald-500 opacity-75"
@@ -80,7 +76,7 @@
 					<span class="size-2 rounded-full bg-emerald-500"></span>
 				</span>
 				<span class="whitespace-nowrap">{siteConfig.status}</span>
-			</a>
+			</div>
 		{/if}
 
 		<nav class="mt-2 flex flex-wrap items-center justify-center gap-2" aria-label="Aksi cepat">

@@ -5,7 +5,7 @@
 	import Header from '$lib/components/layout/Header.svelte';
 	import Footer from '$lib/components/layout/Footer.svelte';
 	import BackToTop from '$lib/components/ui/BackToTop.svelte';
-	import { siteConfig, toolsData } from '$lib/data';
+	import { siteConfig, socialLinksData, toolsData } from '$lib/data';
 	import { MetaTags, JsonLd } from 'svelte-meta-tags';
 	import type { LayoutProps } from './$types';
 
@@ -27,7 +27,7 @@
 	);
 	const avatarUrl = $derived(avatarSrc.startsWith('http') ? avatarSrc : `${origin}${avatarSrc}`);
 
-	const socialLinks = $derived(siteConfig.footer.social.map((s) => s.href));
+	const socialLinks = socialLinksData.map((social) => social.href);
 	const knowsAbout = $derived([
 		...toolsData.flatMap((g) => g.tools.map((t) => t.name)),
 		'Linux Server Administration',
@@ -43,7 +43,7 @@
 		name: siteConfig.author,
 		url: origin,
 		image: avatarUrl,
-		jobTitle: 'System Administrator & C++ Developer',
+		jobTitle: siteConfig.jobTitle,
 		description: siteConfig.description,
 		sameAs: socialLinks,
 		knowsAbout

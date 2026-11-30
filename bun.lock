@@ -11,6 +11,7 @@
       },
       "devDependencies": {
         "@eslint/js": "^10.0.1",
+        "@flukxr/typst-cli": "0.15.1-npm.0",
         "@sveltejs/adapter-cloudflare": "^8.0.4",
         "@sveltejs/enhanced-img": "^0.11.0",
         "@sveltejs/kit": "3.1.1",
@@ -131,6 +132,20 @@
     "@eslint/object-schema": ["@eslint/object-schema@3.0.5", "", {}, "sha512-vqTaUEgxzm+YDSdElad6PiRoX4t8VGDjCtt05zn4nU810UIx/uNEV7/lZJ6KwFThKZOzOxzXy48da+No7HZaMw=="],
 
     "@eslint/plugin-kit": ["@eslint/plugin-kit@0.7.3", "", { "dependencies": { "@eslint/core": "^1.2.1", "levn": "^0.4.1" } }, "sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q=="],
+
+    "@flukxr/typst-cli": ["@flukxr/typst-cli@0.15.1-npm.0", "", { "optionalDependencies": { "@flukxr/typst-cli-darwin-arm64": "0.15.1-npm.0", "@flukxr/typst-cli-darwin-x64": "0.15.1-npm.0", "@flukxr/typst-cli-linux-arm64": "0.15.1-npm.0", "@flukxr/typst-cli-linux-x64": "0.15.1-npm.0", "@flukxr/typst-cli-win32-arm64": "0.15.1-npm.0", "@flukxr/typst-cli-win32-x64": "0.15.1-npm.0" }, "bin": { "typst": "bin/typst.cjs" } }, "sha512-Iu0fPIyTHVLFRna+AB7TDcrxhG5eTQCfq+jxM3OM18sIAHH6nZiZJ1qGqD23QOsikEe2yN+RxiAvEWu3UUEx8w=="],
+
+    "@flukxr/typst-cli-darwin-arm64": ["@flukxr/typst-cli-darwin-arm64@0.15.1-npm.0", "", { "os": "darwin", "cpu": "arm64" }, "sha512-r3IbSrcCjz7D8B9jVqE8YqhGOlQlzyOJTmVCdUBUZQkSCQpILYF7eIkOkKqLO2AlbseFLJZvlJA06VY12kerVA=="],
+
+    "@flukxr/typst-cli-darwin-x64": ["@flukxr/typst-cli-darwin-x64@0.15.1-npm.0", "", { "os": "darwin", "cpu": "x64" }, "sha512-7Gr9rsLAyGDjJup4n4sWZGwC5meEMsnVSI4X3+RU1iWYhiCCY0epg9E8Szf6WV+19XnGFCn4k3Z2CDapUR2pZw=="],
+
+    "@flukxr/typst-cli-linux-arm64": ["@flukxr/typst-cli-linux-arm64@0.15.1-npm.0", "", { "os": "linux", "cpu": "arm64" }, "sha512-8PPBv1DC5QxCaIAVfSgVvCKIGfW5TciSQVQyzO+w0u8x5DXTRpqhKeqLIDLMRbgn5POh6qMWTdxG2VEiuzQ3hA=="],
+
+    "@flukxr/typst-cli-linux-x64": ["@flukxr/typst-cli-linux-x64@0.15.1-npm.0", "", { "os": "linux", "cpu": "x64" }, "sha512-qzXyXhF0ebelZ5UfLsmh2892rWViKdDStOGaE7ua48Z35+U/lMiC9hsZ0nN3Lp3Tm8Iv9nG4d7v6dIKtdChCiQ=="],
+
+    "@flukxr/typst-cli-win32-arm64": ["@flukxr/typst-cli-win32-arm64@0.15.1-npm.0", "", { "os": "win32", "cpu": "arm64" }, "sha512-g9Mnnrm2TFuCs2SeoAwBmKXJs1Epw69XO5SMDvL+gxDZw8soD10vxv/DLpNegKQgd4U6/UpwHhCUqt9K0uV7hQ=="],
+
+    "@flukxr/typst-cli-win32-x64": ["@flukxr/typst-cli-win32-x64@0.15.1-npm.0", "", { "os": "win32", "cpu": "x64" }, "sha512-EUqMMyDNWqku3pons1bcEh7Vp9WUhfgax0CFOWYHUQJcUa3vO17zRwhribinS1FsRWeSOzjrlW+YrvEFMUtkFw=="],
 
     "@fontsource-variable/inconsolata": ["@fontsource-variable/inconsolata@5.3.0", "", {}, "sha512-3sJ98aPp9rBWhlt+niNQaqaRd5vKo5M5unVWRm4L8g3E73pi5P8DIS4ZuPAtYi0bugDllZRSxrtfPxM17+P6gg=="],
 
