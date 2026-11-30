@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { CertificateItem } from '$lib/types';
+	import { images } from '$lib/data/images';
 	import Icon from '$lib/components/ui/Icon.svelte';
 	import { fade, fly, scale as scaleTransition } from 'svelte/transition';
 	import { quintOut } from 'svelte/easing';
@@ -21,9 +22,10 @@
 	let lastTapTime = $state(0);
 	let canvasRef = $state<HTMLElement | null>(null);
 
-	const downloadUrl = $derived(
-		typeof certificate.image === 'string' ? certificate.image : (certificate.image?.img?.src ?? '')
+	const certificateImage = $derived(
+		certificate.image ? images.certificates[certificate.image] : undefined
 	);
+	const downloadUrl = $derived(certificateImage?.img.src ?? '');
 	const downloadExtension = $derived(
 		(downloadUrl.match(/\.([a-z0-9]+)(?:[?#]|$)/i)?.[1] ?? 'jpg').replace(/^jpeg$/i, 'jpg')
 	);
@@ -278,7 +280,7 @@
 		ontouchend={handleTouchEnd}
 		role="presentation"
 	>
-		{#if certificate.image}
+		{#if certificateImage}
 			<div
 				tabindex="0"
 				role="button"
@@ -306,7 +308,7 @@
 				</div>
 
 				<enhanced:img
-					src={certificate.image}
+					src={certificateImage}
 					alt={`Sertifikat ${certificate.title}`}
 					class="pointer-events-none max-h-[72vh] w-auto max-w-[92vw] rounded-xl border border-white/20 object-contain shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8),0_0_35px_-5px_rgba(var(--color-primary),0.3)]"
 					loading="eager"

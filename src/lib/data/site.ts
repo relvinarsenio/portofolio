@@ -1,10 +1,10 @@
 import type { SiteConfig } from '$lib/types';
-import photoProfile from '$lib/assets/photo-profile.jpeg?enhanced';
+import photoProfile from '$lib/assets/photo-profile.jpeg?url';
+import { contactsData } from './contacts';
 import {
 	juniorNetworkAdministratorCertificate,
 	networkTechnicianCertificate
 } from './certificates';
-import { contactsData } from './contacts';
 import { undergraduateEducation } from './education';
 
 const jobTitle = 'System Administrator & C++ Developer';

@@ -1,3 +1,4 @@
+import type { ImageId } from '$lib/data/images';
 import type { RouteId } from '$app/types';
 
 export type PageRoute = Extract<RouteId, '/' | '/about' | '/projects'>;
@@ -84,6 +85,7 @@ export interface ProjectItem {
 	readonly tags?: readonly string[];
 	readonly stars?: number;
 	readonly image?: EnhancedImage;
+	readonly imageId?: ImageId<'projects'>;
 	readonly featured?: boolean;
 	readonly timeline?: ProjectTimeline;
 	readonly milestone?: ProjectMilestone;
@@ -107,7 +109,7 @@ export interface CertificateItem {
 	credentialId?: string;
 	description?: string | string[];
 	icon?: string;
-	image?: EnhancedImage;
+	image?: ImageId<'certificates'>;
 }
 
 export interface ToolItem {

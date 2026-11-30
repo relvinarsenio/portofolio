@@ -1,4 +1,3 @@
-import jutiBanner from '$lib/assets/publication-juti.svg';
 import type { ProjectItem, TimelineItem } from '$lib/types';
 
 export const projectsData: readonly ProjectItem[] = [
@@ -54,7 +53,7 @@ export const projectsData: readonly ProjectItem[] = [
 		href: 'https://juti.if.its.ac.id/index.php/juti/article/view/1539',
 		category: 'Publikasi',
 		tags: ['JUTI Journal', 'Research Paper', 'SINTA 3', 'io_uring'],
-		image: jutiBanner,
+		imageId: 'juti-banner',
 		featured: true,
 		publication: {
 			authors: ['Rahmalia Syahputri', 'Rizky Juniardi'],

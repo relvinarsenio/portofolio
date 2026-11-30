@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { images } from '$lib/data/images';
 	import {
 		siteConfig,
 		contactsData,
@@ -31,7 +32,7 @@
 	>
 		<figure class="m-0">
 			<enhanced:img
-				src={siteConfig.avatar}
+				src={images.profile.avatar}
 				alt={siteConfig.author}
 				class="size-32 rounded-full border border-border/80 object-cover p-1.5 shadow-sm sm:size-36 md:size-40"
 				loading="eager"

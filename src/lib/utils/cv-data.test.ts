@@ -162,9 +162,8 @@ describe('buildCvData', () => {
 			]
 		};
 
-		assert.throws(
-			() => buildCvData(sourceWithUnknownRole),
-			{ message: 'Label peran proyek belum diterjemahkan: Unmapped Role' }
-		);
+		assert.throws(() => buildCvData(sourceWithUnknownRole), {
+			message: 'Label peran proyek belum diterjemahkan: Unmapped Role'
+		});
 	});
 });
