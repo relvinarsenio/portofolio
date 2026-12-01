@@ -1,52 +1,153 @@
 import type { RequestHandler } from './$types';
-import { siteConfig, projectsData, projectTimelineData, toolsData } from '$lib/data';
-import type { ToolGroup, ToolItem } from '$lib/types';
+import {
+	certificatesData,
+	educationData,
+	interestsData,
+	learningTracks,
+	nowActivities,
+	projectsData,
+	quotesData,
+	recentMilestones,
+	siteConfig,
+	specialLinksData,
+	toolsData
+} from '$lib/data';
 
-export const GET: RequestHandler = ({ url }) => {
-	const origin = url.origin;
+export const GET: RequestHandler = () => {
+	const formatDescription = (description: string | readonly string[] | undefined) =>
+		typeof description === 'string' ? description : description?.join(' ');
 
-	const allTools = toolsData
-		.flatMap((g: ToolGroup) => g.tools.map((t: ToolItem) => t.name))
-		.join(', ');
+	const navigation = siteConfig.header.menu
+		.map(({ title, link }) => {
+			const description =
+				link === '/projects'
+					? `${projectsData.length} proyek dan publikasi.`
+					: link === '/about'
+						? `${educationData.length} riwayat pendidikan, ${certificatesData.length} sertifikasi, dan ${toolsData.length} kelompok alat.`
+						: `${siteConfig.description} ${siteConfig.location}.`;
 
-	const projectList = projectsData
-		.map((p) => `- [${p.title}](${p.href || p.github || `${origin}/projects`}): ${p.description}`)
+			return `- [${title}](${link}): ${description}`;
+		})
 		.join('\n');
 
-	const projectTimeline = projectTimelineData
+	const projects = projectsData
+		.map((project) => {
+			const publication = project.publication
+				? `${project.publication.authors.join(', ')}. ${project.publication.title}. ${project.publication.journal}, Vol. ${project.publication.volume}, Issue ${project.publication.issue}, hlm. ${project.publication.pages} (${project.publication.published}); DOI: ${project.publication.doi}.`
+				: undefined;
+			const details = [
+				project.description,
+				project.timeline
+					? `${project.timeline.role} (${project.timeline.date}). ${project.timeline.highlights.join(' ')}`
+					: undefined,
+				publication,
+				project.category ? `Kategori: ${project.category}.` : undefined,
+				project.tags?.length ? `Teknologi: ${project.tags.join(', ')}.` : undefined
+			]
+				.filter((detail): detail is string => Boolean(detail))
+				.join(' ');
+
+			return `- [${project.title}](${project.href || project.github || '/projects'}): ${details}`;
+		})
+		.join('\n');
+
+	const activities = nowActivities.map((item) => `- **${item.title}:** ${item.desc}`).join('\n');
+
+	const learning = learningTracks
+		.map((track) => `- **${track.step}. ${track.title} (${track.category}):** ${track.desc}`)
+		.join('\n');
+
+	const milestones = recentMilestones
+		.map((item) => `- **${item.title} (${item.year}):** ${item.detail}`)
+		.join('\n');
+
+	const education = educationData
+		.map((item) => {
+			const details = [
+				`${item.role} — ${item.title} (${item.date})${item.location ? `, ${item.location}` : ''}.`,
+				formatDescription(item.description),
+				item.link ? `[Tautan](${item.link})` : undefined
+			].filter((detail): detail is string => Boolean(detail));
+
+			return `- ${details.join(' ')}`;
+		})
+		.join('\n');
+
+	const certificates = certificatesData
+		.map((certificate) => {
+			const details = [
+				`${certificate.issuer} (${certificate.date})${certificate.credentialId ? `; ID: ${certificate.credentialId}` : ''}.`,
+				formatDescription(certificate.description),
+				certificate.href ? `[Verifikasi](${certificate.href})` : undefined
+			].filter((detail): detail is string => Boolean(detail));
+
+			return `- **${certificate.title}** — ${details.join(' ')}`;
+		})
+		.join('\n');
+
+	const tools = toolsData
 		.map(
-			(e) =>
-				`- **${e.role}** pada ${e.title} (${e.date})${e.description && e.description.length ? `: ${e.description.join(' ')}` : ''}`
+			(group) =>
+				`- **${group.title}:** ${group.tools.map((tool) => `${tool.href ? `[${tool.name}](${tool.href})` : tool.name} — ${tool.description}`).join('; ')}`
 		)
 		.join('\n');
 
-	const content = `# ${siteConfig.author} \u2014 Portofolio & Profil Pengembang
+	const interests = interestsData
+		.map((interest) => `- **${interest.title}:** ${interest.desc}`)
+		.join('\n');
 
-> ${siteConfig.description}
+	const contactLinks = specialLinksData
+		.map((link) => `- [${link.name}](${link.href}): ${link.intro}`)
+		.join('\n');
 
-## Ringkasan Profil
+	const quotes = quotesData
+		.map(
+			(quote) =>
+				`- “${quote.content}” — ${quote.author}${quote.source ? ` ([sumber](${quote.source}))` : ''}`
+		)
+		.join('\n');
+
+	const sections = [
+		{ title: 'Fokus utama', content: activities },
+		{ title: 'Proyek dan publikasi', content: projects },
+		{ title: 'Alur belajar', content: learning },
+		{ title: 'Pencapaian terbaru', content: milestones },
+		{ title: 'Pendidikan', content: education },
+		{ title: 'Sertifikasi', content: certificates },
+		{ title: 'Alat dan stack', content: tools },
+		{ title: 'Minat dan fokus', content: interests },
+		{ title: 'Kontak', content: contactLinks },
+		{ title: 'Kutipan', content: quotes }
+	];
+
+	const optionalLinks = [
+		siteConfig.cvUrl
+			? `- [CV PDF](${siteConfig.cvUrl}): Dokumen CV yang disajikan oleh endpoint CV.`
+			: undefined,
+		'- [Sitemap](/sitemap.xml): Daftar URL halaman utama situs.'
+	].filter((link): link is string => Boolean(link));
+
+	const content = `# ${siteConfig.title} \u2014 ${siteConfig.author}
+
+> ${siteConfig.description} — ${siteConfig.location}.
+
 ${siteConfig.bio.join('\n\n')}
 
-## Keahlian Teknis & Alat
-${allTools}
+${siteConfig.status ? `Status profesional: ${siteConfig.status}.` : ''}
 
-## Proyek Unggulan
-${projectList}
+## Navigasi\n\n${navigation}
 
-## Proyek & Riset
-${projectTimeline}
+${sections
+	.filter((section) => section.content.length > 0)
+	.map((section) => `## ${section.title}\n\n${section.content}`)
+	.join('\n\n')}
 
-## Tautan Navigasi
-- [Beranda](${origin}/): Ringkasan portofolio dan fokus keahlian saat ini.
-- [Proyek](${origin}/projects): Katalog lengkap program, alat, dan publikasi ilmiah.
-- [Tentang Saya](${origin}/about): Perjalanan studi, sertifikasi jaringan komputer, alat yang digunakan, dan kontak.
-- [Peta Situs (Sitemap)](${origin}/sitemap.xml): Peta situs XML untuk pengindeksan mesin pencari.
-`;
+## Optional\n\n${optionalLinks.join('\n')}`.trim();
 
-	return new Response(content.trim(), {
+	return new Response(content, {
 		headers: {
 			'content-type': 'text/plain; charset=utf-8',
-			'cache-control': 'public, max-age=3600, s-maxage=86400'
+			'cache-control': 'no-store'
 		}
 	});
 };

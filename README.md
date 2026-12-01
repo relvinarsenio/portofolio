@@ -31,7 +31,7 @@ Situs portofolio ini menggunakan SvelteKit dan berjalan di Cloudflare Workers. D
 | `/og/{owner}/{repo}` | Mencari gambar Open Graph repositori GitHub, lalu mengalihkan ke gambar itu. Cache dianggap segar selama tujuh hari dan entri KV kedaluwarsa setelah 30 hari. Jika pengambilan gagal, situs memakai cache terakhir atau gambar Open Graph bawaan GitHub. |
 | `/sitemap.xml`       | Mencantumkan halaman Beranda, Proyek, dan Tentang.                                                                                                                                                                                                       |
 | `/robots.txt`        | Mengizinkan crawler mengakses situs dan mencantumkan URL sitemap.                                                                                                                                                                                        |
-| `/llms.txt`          | Menyediakan teks biasa berisi ringkasan profil, alat, proyek, timeline, dan tautan navigasi.                                                                                                                                                             |
+| `/llms.txt`          | Menyediakan indeks teks dengan judul dari metadata situs dan isi dari data profil, aktivitas, proyek, pendidikan, sertifikasi, alat, minat, kutipan, serta kontak.                                                                                       |
 
 Setiap halaman menetapkan judul, deskripsi, URL kanonis, metadata Open Graph, dan kartu Twitter. Layout membuat data terstruktur Schema.org bertipe `Person` dari profil dan alat.
 
