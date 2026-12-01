@@ -12,13 +12,13 @@
 
 #show: cv.with(
 	author: data.author,
-	address: data.location,
 	contacts: (
 		[#link("mailto:" + data.email)[#data.email]],
 		[#link("tel:" + data.phone)[#data.phone]],
 		[#link("https://portofolio.lan.my.id")[portofolio.lan.my.id]],
-		[#link(data.github)[GitHub]],
-		[#link(data.linkedin)[LinkedIn]],
+		[#link(data.github)[#data.github.replace("https://", "")]],
+		[#link(data.linkedin)[#data.linkedin.replace("https://", "")]],
+		[#data.location],
 	),
 )
 
