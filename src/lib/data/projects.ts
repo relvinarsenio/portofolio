@@ -21,9 +21,9 @@ export const projectsData: readonly ProjectItem[] = [
 			date: '2026',
 			order: 1,
 			highlights: [
-				'Merancang dan membangun alat baris perintah berbasis C++23 untuk pengujian kinerja dan diagnosis sistem Linux.',
+				'Merancang dan membangun alat baris perintah berbasis C++23 untuk pengujian kinerja dan diagnosis sistem Linux, dengan laporan dalam 4 kelompok: CPU, OS, storage/memori, dan jaringan.',
 				'Mengukur kinerja baca/tulis disk menggunakan io_uring dan opsi O_DIRECT.',
-				'Menguji koneksi server secara langsung, meliputi kecepatan unduh dan unggah, latensi, serta kehilangan paket.'
+				'Menguji kecepatan unduh dan unggah, latensi, serta kehilangan paket pada 7 node Speedtest; menyediakan binary statis sekitar 3 MB untuk arsitektur x86_64 dan ARM64.'
 			]
 		}
 	},
@@ -40,9 +40,9 @@ export const projectsData: readonly ProjectItem[] = [
 			date: '2026',
 			order: 2,
 			highlights: [
-				'Mengembangkan versi Windows dari utilitas whereis menggunakan C++23 dan Win32 API untuk mencari berkas executable, berkas panduan, serta direktori kode sumber.',
+				'Mengembangkan versi Windows dari utilitas whereis menggunakan C++23 dan Win32 API untuk mencari berkas executable, berkas panduan, serta direktori kode sumber dalam 3 kategori pencarian.',
 				'Pencarian menggunakan PATH, PATHEXT, dan Registry App Paths.',
-				'Menyiapkan preset CMake dan pengujian CTest untuk opsi baris perintah, jalur berisi spasi, serta nama berkas Unicode.'
+				'Menyiapkan 60 test case GoogleTest dalam pengujian unit, acceptance, dan Unicode untuk opsi baris perintah, pencarian berkas, jalur berisi spasi, serta penanganan Unicode.'
 			]
 		}
 	},
@@ -86,7 +86,7 @@ export const projectsData: readonly ProjectItem[] = [
 			order: 3,
 			highlights: [
 				'Mengembangkan aplikasi Android untuk demonstrasi percakapan dengan enkripsi RSA 512-bit.',
-				'Menyimulasikan pengiriman teks tanpa enkripsi ke server uji untuk analisis forensik digital.'
+				'Menguji 2 skenario keamanan: pengiriman pesan normal dan simulasi eksfiltrasi plaintext ke server Flask.'
 			]
 		}
 	},
@@ -103,8 +103,8 @@ export const projectsData: readonly ProjectItem[] = [
 			date: '2025',
 			order: 4,
 			highlights: [
-				'Mengembangkan dasbor PHP untuk memantau rata-rata beban sistem, penggunaan memori dan disk di Linux, serta konektivitas MySQL/MariaDB.',
-				'Menambahkan deteksi otomatis direktori proyek serta halaman kesalahan HTTP kustom pada Nginx.',
+				'Mengembangkan dasbor PHP untuk memantau 3 metrik resource Linux: CPU, RAM, dan penggunaan disk, serta konektivitas MySQL/MariaDB.',
+				'Menambahkan deteksi otomatis direktori proyek serta 3 halaman kesalahan HTTP untuk status 403, 404, dan 50x pada Nginx.',
 				'Mengintegrasikan dasbor dengan lingkungan Linux menggunakan PHP, Nginx, dan MySQL.'
 			]
 		}
@@ -123,8 +123,8 @@ export const projectsData: readonly ProjectItem[] = [
 			order: 5,
 			highlights: [
 				'Mengembangkan simulasi halaman blokir Internet Positif / Komdigi Trust+ menggunakan Svelte 5 dan Tailwind CSS v4.',
-				'Menambahkan deteksi domain dinamis dan antarmuka responsif.',
-				'Menggunakan Vite 7 untuk proses build dan Cloudflare Pages untuk penerapan.'
+				'Menambahkan deteksi domain dinamis melalui parameter URL cf_site_uri dan menampilkan 6 kategori pelanggaran.',
+				'Menggunakan Vite 7 untuk proses build dan Cloudflare Pages untuk penerapan, dengan 2 mode tampilan: terang dan gelap.'
 			]
 		}
 	}
