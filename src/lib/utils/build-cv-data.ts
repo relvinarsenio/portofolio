@@ -1,10 +1,4 @@
-import type {
-	CertificateItem,
-	ProjectItem,
-	SiteConfig,
-	TimelineItem,
-	ToolGroup
-} from '../types';
+import type { CertificateItem, ProjectItem, SiteConfig, TimelineItem, ToolGroup } from '../types';
 
 interface CvContact {
 	href: string;
@@ -18,10 +12,7 @@ export interface CvSourceData {
 		linkedin: CvContact;
 	};
 	educationData: readonly TimelineItem[];
-	certificatesData: readonly Pick<
-		CertificateItem,
-		'title' | 'issuer' | 'date' | 'description'
-	>[];
+	certificatesData: readonly Pick<CertificateItem, 'title' | 'issuer' | 'date' | 'description'>[];
 	projectsData: readonly ProjectItem[];
 	toolsData: readonly ToolGroup[];
 }
@@ -171,10 +162,7 @@ function formatPublication(project: ProjectItem): CvPublication | undefined {
 	const accreditation = project.tags?.find((tag) => /^SINTA \d+$/.test(tag));
 
 	return {
-		title: project.publication.title.replace(
-			'Linux asynchronous I/O',
-			'linux asynchronous I/O'
-		),
+		title: project.publication.title.replace('Linux asynchronous I/O', 'linux asynchronous I/O'),
 		doi: project.publication.doi,
 		journal: project.publication.journal.split(':')[0]?.trim() ?? project.publication.journal,
 		published: project.publication.published,
@@ -206,9 +194,7 @@ export function buildCvData(source: CvSourceData): CvDocument {
 			title,
 			issuer,
 			date,
-			description: Array.isArray(description)
-				? description.join(' ')
-				: (description ?? '')
+			description: Array.isArray(description) ? description.join(' ') : (description ?? '')
 		})),
 		skills: source.toolsData.map(({ title, tools }) => ({
 			title,
